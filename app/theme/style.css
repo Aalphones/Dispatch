@@ -456,7 +456,7 @@ body.fokus .abb[data-layout="left"], body.fokus .abb[data-layout="right"] { floa
 .fuss-extra p { margin: 0 0 .5rem; }
 
 @media (min-width: 62rem) {
-  .home-sidebar { position: sticky; top: 1.25rem; align-self: start; max-height: calc(100vh - 2.5rem); overflow-y: auto; scrollbar-width: thin; }
+  .home-sidebar { align-self: start; }
   .nav-seitenleiste { display: none; }
   .nav .mehr { display: none; }
 }

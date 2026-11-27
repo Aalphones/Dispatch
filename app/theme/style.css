@@ -406,7 +406,6 @@ body.fokus .abb[data-layout="left"], body.fokus .abb[data-layout="right"] { floa
   .stats { grid-template-columns: 1fr; gap: .6rem; }
   .pullquote { font-size: 1.3rem; }
   .abb[data-layout="left"], .abb[data-layout="right"] { float: none; width: auto; margin: 1.5rem 0; }
-  .abb[data-layout="left"] .foto img, .abb[data-layout="right"] .foto img { aspect-ratio: 3 / 2; }
   .abb[data-layout="wide"], .abb[data-layout="full"] { width: auto; margin: 1.5rem -1rem; }
   .abb[data-layout="wide"] .foto, .abb[data-layout="full"] .foto { border-radius: 0; }
   .abb[data-layout="wide"] figcaption, .abb[data-layout="full"] figcaption { padding: 0 1rem; }

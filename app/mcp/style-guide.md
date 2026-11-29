@@ -146,7 +146,7 @@ Für Aufmacher und besondere Abschnitte (Verlauf, Raster, Animation) darfst du C
 
 Jede Quelle ist ein Eintrag in `sources` mit `ref` (Schlüssel, z. B. `s1`), `kind` (`web`, `news`, `study`, `official`, `dataset`, `book`, `interview`, `video`, `podcast`, `social`, `other`), `title`, `url`, `publisher`, `author`, `published` (JJJJ, JJJJ-MM oder JJJJ-MM-TT), `accessed` (JJJJ-MM-TT) und `note`. Pflicht sind `ref`, `kind` und `title`.
 
-Im Text steht der Beleg direkt hinter der Aussage: `<a data-cite="s1"></a>`, mehrere mit `<a data-cite="s1,s3"></a>`. Der Renderer macht daraus nummerierte Fußnoten mit Sprungmarke zum Quellenverzeichnis.
+Im Text steht der Beleg direkt hinter der Aussage: `<a data-cite="s1"></a>`, mehrere mit `<a data-cite="s1,s3"></a>`. Der Renderer macht daraus nummerierte Fußnoten, die direkt die `url` der Quelle öffnen; Quellen ohne `url` springen ins Quellenverzeichnis.
 
 Setze zusätzlich aktive Links im Fließtext auf passende Originalquellen und weiterführende Informationen, mit aussagekräftigem Linktext: `<a href="https://example.org/bericht">Bericht der Behörde</a>`. Links mit `href` werden automatisch mit `target="_blank"` und `rel="noopener"` ausgegeben. Der `data-cite`-Beleg bleibt für das Quellenverzeichnis erforderlich.
 

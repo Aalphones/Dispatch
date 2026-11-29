@@ -801,12 +801,19 @@ final class ContentRenderer
         }
     }
 
-    /** @param list<array<string, mixed>> $sources Quellen mit `ref` und `nr` */
+    /**
+     * Die Fußnote führt direkt zur Quelle, wenn sie eine Web-Adresse hat; sonst springt sie ins Quellenverzeichnis.
+     *
+     * @param list<array<string, mixed>> $sources Quellen mit `ref`, `nr` und optional `url`, `title`
+     */
     private function renderCitations(array $sources): void
     {
         $numberByRef = [];
+        $sourceByNumber = [];
         foreach ($sources as $source) {
-            $numberByRef[(string) $source['ref']] = (int) $source['nr'];
+            $number = (int) $source['nr'];
+            $numberByRef[(string) $source['ref']] = $number;
+            $sourceByNumber[$number] = $source;
         }
 
         foreach ($this->select('a[data-cite]') as $anchor) {
@@ -819,7 +826,7 @@ final class ContentRenderer
                 if (!isset($numberByRef[$ref])) {
                     continue;
                 }
-                $anchor->parentNode?->insertBefore($this->buildCitationMark($numberByRef[$ref], !$isFirstMark), $insertBefore);
+                $anchor->parentNode?->insertBefore($this->buildCitationMark($numberByRef[$ref], $sourceByNumber[$numberByRef[$ref]], !$isFirstMark), $insertBefore);
                 $isFirstMark = false;
             }
 
@@ -832,14 +839,26 @@ final class ContentRenderer
     /**
      * Ab dem zweiten Beleg einer Folge steht ein Komma vor der Zahl, sonst läse sich 1, 4, 6 als Fußnote 146.
      * Es steht im Link, damit es dessen Schrift trägt; Vorleser hören nur das aria-label.
+     *
+     * @param array<string, mixed> $source
      */
-    private function buildCitationMark(int $number, bool $hasSeparator): Element
+    private function buildCitationMark(int $number, array $source, bool $hasSeparator): Element
     {
         $mark = $this->document->createElement('sup');
         $mark->setAttribute('class', 'beleg');
         $link = $this->document->createElement('a');
-        $link->setAttribute('href', '#quelle-' . $number);
-        $link->setAttribute('aria-label', 'Quelle ' . $number);
+        $address = trim((string) ($source['url'] ?? ''));
+        $title = trim((string) ($source['title'] ?? ''));
+        if ($this->isWebAddress($address)) {
+            $link->setAttribute('href', $address);
+            $link->setAttribute('rel', 'noopener noreferrer');
+        } else {
+            $link->setAttribute('href', '#quelle-' . $number);
+        }
+        if ($title !== '') {
+            $link->setAttribute('title', $title);
+        }
+        $link->setAttribute('aria-label', 'Quelle ' . $number . ($title !== '' ? ': ' . $title : ''));
         $link->textContent = ($hasSeparator ? ',' : '') . $number;
         $mark->appendChild($link);
 
@@ -889,10 +908,13 @@ final class ContentRenderer
         }
     }
 
-    /** Alle Links im Artikeltext, auch nachträglich erzeugte Beleg- und Medienlinks, öffnen in einem neuen Tab. */
+    /** Links im Artikeltext, auch nachträglich erzeugte Beleg- und Medienlinks, öffnen in einem neuen Tab; Sprungmarken innerhalb der Seite bleiben im Tab. */
     private function openLinksInNewTabs(): void
     {
         foreach ($this->select('a[href]') as $link) {
+            if (str_starts_with((string) $link->getAttribute('href'), '#')) {
+                continue;
+            }
             $link->setAttribute('target', '_blank');
             $rel = preg_split('/\s+/', trim((string) $link->getAttribute('rel')), -1, PREG_SPLIT_NO_EMPTY) ?: [];
             $rel[] = 'noopener';

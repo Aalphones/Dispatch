@@ -127,13 +127,22 @@ Für Aufmacher und besondere Abschnitte (Verlauf, Raster, Animation) darfst du C
 ```html
 <style>
 .x-hero { display: grid; gap: 1rem; padding: 3rem 1.5rem; border-radius: 16px; color: #fff;
-  background: linear-gradient(135deg, #256e64, #45a595); animation: x-rein .8s ease-out both; }
+  background: linear-gradient(180deg, #2f7d72, #256e64); animation: x-rein .4s ease-out both; }
 .x-hero h2 { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 3rem); margin: 0; }
-@keyframes x-rein { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes x-rein { from { opacity: 0; } to { opacity: 1; } }
 @media (max-width: 40rem) { .x-hero { padding: 2rem 1rem; } }
+@media (prefers-reduced-motion: reduce) { .x-hero { animation: none; } }
 </style>
 <header class="x-hero"><h2>Titel des Aufmachers</h2><p>Kurzer Anreißer.</p></header>
 ```
+
+- **Keine KI-Optik.** Eigenes CSS soll aussehen wie von einer Redaktion gesetzt, nicht wie aus einem Generator:
+  - Verläufe nur innerhalb einer Farbfamilie und von oben nach unten. Nie über mehrere Farbtöne.
+  - Kein Glow, kein Milchglas (`backdrop-filter`, halbtransparente Flächen mit Unschärfe), kein Leuchtschatten.
+  - Keine Symbol-Kacheln in bunten Flächen, kein Schatten auf ruhenden Karten, kein Anheben beim Überfahren.
+  - Bewegung höchstens ein kurzes Einblenden des Aufmachers. Nie gestaffelt, nie dauerhaft, immer mit `prefers-reduced-motion: reduce` abgeschaltet.
+  - Text auf Farbflächen braucht einen Kontrast von mindestens 4,5:1, auch im dunklen Modus.
+  - Wo ein Baustein passt (Zeitstrahl, Diagramm, Kennzahlen, Galerie), nimm den Baustein statt eigenem CSS.
 
 - **Eigene Klassen** nur `x-` plus Kleinbuchstaben, Ziffern, `-` (`x-hero`). `id` gibt es nicht. Zusätzliche Elemente: `header`, `footer`, `hgroup`, `wbr`.
 - **Selektoren** müssen mit einer `x-`-Klasse oder einer Klasse aus „Klassen für Gestaltungsmittel“ beginnen; danach sind Tags, Leerzeichen und `>` erlaubt (`.x-hero h2`, `.x-karte > p`). Für den ganzen Text setze einen Wrapper `<div class="x-seite">`. Nicht erlaubt: `body`, `html`, `:root`, `*` allein, `#id`, Attribut-Selektoren (außer `[open]`), `+` und `~`, Klassen des Seitengerüsts. Erlaubt: `:hover`, `:focus-visible`, `:first-child`, `:last-child`, `:nth-child()`, `:not()`, `:is()`, `:has()`, `::before`, `::after`.

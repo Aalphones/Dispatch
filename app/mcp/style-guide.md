@@ -27,7 +27,7 @@ Wörtliche Zitate mit Quelle als `figure` mit Klasse `zitat`. Der Text steht in 
 
 Zitat ohne Quelle zum bloßen Hervorheben: `pullquote`.
 
-Pflicht in jedem Artikel: ein `tldr` direkt nach dem Einstieg (Gesamt-Kasten) und eines am Ende jedes `<h2>`-Abschnitts, jeweils direkt im Text, nicht in `section` oder `div` verschachtelt. Fehlt eines, warnt die Formprüfung (`tldr_missing`).
+Pflicht in jedem Artikel: genau ein `tldr` direkt nach dem Einstieg, vor der ersten `<h2>`, direkt im Text und nicht in `section` oder `div` verschachtelt. Keine Zusammenfassungskästen am Ende der Abschnitte: Sie wiederholen nur, was der Leser gerade gelesen hat. Fehlt der Kasten, warnt die Formprüfung (`tldr_missing`), bei mehr als einem ebenfalls (`tldr_repeated`).
 
 Beispiele:
 
@@ -177,6 +177,8 @@ Fehler:
 - `unknown_media`: unbekannte Medien-UID.
 - `media_incomplete`: einem Medium fehlt `alt` (Bild, Video), `credit`, `license` oder `source_url` (nicht bei eigenem Material des Inhabers).
 - `cover_missing`: kein Titelbild, wenn die Formvorgabe `require_cover` gilt.
+- `cover_too_small`: das Titelbild ist schmaler als `min_cover_width` (1600 Pixel).
+- `too_few_images`: zu wenige Bilder im Text, Titelbild nicht mitgezählt; `min_inline_images` staffelt nach Wörtern (bis 500 → 1, bis 1200 → 3, darüber 5). Diagramme, Zitate und Kästen zählen nicht. Der angewandte Wert steht in `form_check.metrics.minimums.min_inline_images`.
 - `category_count`: keine oder mehr als 3 Kategorien.
 - `category_primary`: nicht genau eine Hauptkategorie.
 
@@ -185,7 +187,8 @@ Warnungen:
 - `title_long`: Titel über 90 Zeichen.
 - `excerpt_length`: Teaser außerhalb von 70 bis 180 Zeichen.
 - `no_subheadings`: über 700 Wörter ohne `<h2>`.
-- `tldr_missing`: ein Kasten „Kurz gesagt“ fehlt — vor der ersten `<h2>` (Gesamt-Kasten) oder in einem `<h2>`-Abschnitt; die Meldung nennt die Abschnitte.
+- `tldr_missing`: der Kasten „Kurz gesagt“ vor der ersten `<h2>` fehlt.
+- `tldr_repeated`: mehr als ein Kasten „Kurz gesagt“.
 - `component_invalid`: ein Baustein ist falsch befüllt — Vorher/Nachher ohne genau zwei bekannte Bilder, Erklärpunkte ohne Punkt mit `data-x`/`data-y` oder mit mehr als 12, Wertung ohne `data-score` oder über `data-max`, Galerie-Form „carousel“/„strips“ mit weniger als 2 Bildern, „strips“ mit mehr als 8; bei Diagrammen: Typ unbekannt, Tabelle fehlt oder passt nicht zum Typ, Zelle keine Zahl, negativer Wert bei Kreis, Waffel, Baumkarte, Sankey und Blasengröße, mehr als 6 Teile bei Kreis/Ring, Größengrenzen überschritten, `data-interactive` an einem Typ ohne Interaktion, Karte ohne `data-map` oder mit unbekanntem Regionscode; die Meldung nennt Baustein und Fehler.
 - `longform_short`: Layout `longform` unter 1500 Wörtern.
 - `source_publisher_missing`: Quelle ohne `publisher`.

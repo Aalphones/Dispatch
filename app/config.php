@@ -24,6 +24,13 @@ return [
         'min_words_deep' => 1200,
         'require_cover' => true,
         'require_image_license' => true,
+        // Bilder im Text ohne Titelbild, gestaffelt nach Wörtern: bis 500 → 1, bis 1200 → 3, darüber 5.
+        'min_inline_images' => [
+            ['up_to_words' => 500, 'images' => 1],
+            ['up_to_words' => 1200, 'images' => 3],
+            ['up_to_words' => null, 'images' => 5],
+        ],
+        'min_cover_width' => 1600,
     ],
     'media' => [
         'max_bytes' => 50 * 1024 * 1024,

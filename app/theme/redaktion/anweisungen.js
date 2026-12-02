@@ -323,7 +323,7 @@ function uebersicht() {
 			schritt('Zu Beginn jedes Laufs', 'get_editorial_brief', [
 				teil('Redaktionsrichtlinien', stand(dok('editorial_guidelines')), ['richtlinien', ''], 'hier'),
 				teil('Präferenzen', stand(dok('preferences')), ['praeferenzen', ''], 'hier'),
-				teil('Formvorgaben', `Mindestens ${regeln.min_words} Wörter und ${regeln.min_sources} Quellen, bei Tiefe „tief“ ${Number(regeln.min_words_deep).toLocaleString('de-DE')} und ${regeln.min_sources_deep}; Titelbild und Bildlizenz Pflicht`, null, 'fest in der Konfiguration'),
+				teil('Formvorgaben', `Mindestens ${regeln.min_words} Wörter und ${regeln.min_sources} Quellen, bei Tiefe „tief“ ${Number(regeln.min_words_deep).toLocaleString('de-DE')} und ${regeln.min_sources_deep}; Titelbild (ab ${regeln.min_cover_width} Pixel Breite) und Bildlizenz Pflicht; im Text mindestens ${(regeln.min_inline_images || []).map((stufe) => stufe.images).join(' / ')} Bilder je nach Länge`, null, 'fest in der Konfiguration'),
 				teil('Workflow des gewählten Wegs', 'Geplanter Artikel, Auftrag aus der Queue oder zurückgegebener Entwurf', ['ablaeufe', 'workflow-scheduled'], 'fest im Code'),
 			]),
 			schritt('Vor dem Schreiben', 'get_style_guide', [teil('Style-Guide', 'Erlaubtes HTML, Gestaltungsmittel, Bilder, Belege, Formprüfung', ['ablaeufe', 'style-guide'], 'fest im Code')]),

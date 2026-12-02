@@ -28,7 +28,6 @@ final class FormCheck
     private const REFERENCE_PATTERN = '/data-(media|cite)="([^"]*)"/';
     private const SECTION_START_PATTERN = '/(?=<h2\b)/i';
     private const SUMMARY_BOX_PATTERN = '/<(?:aside|div)\b[^>]*\bclass="[^"]*\btldr\b/i';
-    private const HEADING_PATTERN = '/<h2\b[^>]*>(.*?)<\/h2>/is';
 
     /** @var list<array{code: string, field: string, message: string}> */
     private array $errors = [];
@@ -76,6 +75,10 @@ final class FormCheck
         $this->checkSourceDetails($sources);
         $this->checkCitations($sources, $citations);
         $this->checkMedia($snapshot, $html, $mediaByUid, $rules);
+        $inlineImages = $this->countImages(self::inlineMediaUids($snapshot), $mediaByUid);
+        $minimums['min_inline_images'] = self::minInlineImages($words, (array) ($rules['min_inline_images'] ?? []));
+        $this->checkInlineImages($inlineImages, $minimums['min_inline_images'], $words);
+        $this->checkCoverWidth($snapshot, $mediaByUid, (int) ($rules['min_cover_width'] ?? 0));
         $this->checkComponents($html, $mediaByUid);
         $this->checkCss($html);
         $this->checkCategories((array) $snapshot['categories']);
@@ -90,6 +93,7 @@ final class FormCheck
             'citations' => count($citations),
             'source_domains' => count(array_unique($hosts)),
             'images' => $this->countImages(self::mediaUids($snapshot), $mediaByUid),
+            'inline_images' => $inlineImages,
             'minimums' => $minimums,
         ];
 
@@ -147,8 +151,8 @@ final class FormCheck
     }
 
     /**
-     * Pflicht aus den Redaktionsrichtlinien: ein Kasten „Kurz gesagt“ vor der ersten Zwischenüberschrift
-     * (Gesamt-Kasten) und einer in jedem h2-Abschnitt. Nur Warnung, damit kurze Meldungen einreichbar bleiben.
+     * Genau ein Kasten „Kurz gesagt“, vor der ersten Zwischenüberschrift. Kästen am Ende der Abschnitte wiederholen
+     * nur, was der Leser gerade gelesen hat. Nur Warnungen, damit kurze Meldungen einreichbar bleiben.
      */
     private function checkSummaryBoxes(string $html): void
     {
@@ -156,26 +160,15 @@ final class FormCheck
             return;
         }
 
-        $missing = [];
-        foreach (preg_split(self::SECTION_START_PATTERN, $html) ?: [] as $index => $section) {
-            if (preg_match(self::SUMMARY_BOX_PATTERN, $section) === 1) {
-                continue;
-            }
-            $missing[] = $index === 0 ? 'Gesamt-Kasten vor der ersten Zwischenüberschrift' : '„' . self::headingText($section) . '“';
+        $sections = preg_split(self::SECTION_START_PATTERN, $html) ?: [];
+        if (preg_match(self::SUMMARY_BOX_PATTERN, $sections[0] ?? '') !== 1) {
+            $this->warning('tldr_missing', 'content_html', 'Der Kasten „Kurz gesagt“ fehlt. Setze direkt nach dem Einstieg, vor der ersten <h2>, ein <aside class="tldr">.');
         }
 
-        if ($missing !== []) {
-            $this->warning('tldr_missing', 'content_html', sprintf('Es fehlen Kästen „Kurz gesagt“: %s. Setze direkt nach dem Einstieg und am Ende jedes h2-Abschnitts ein <aside class="tldr">.', implode(', ', $missing)));
+        $boxes = preg_match_all(self::SUMMARY_BOX_PATTERN, $html);
+        if ($boxes > 1) {
+            $this->warning('tldr_repeated', 'content_html', sprintf('Der Artikel hat %d Kästen „Kurz gesagt“. Behalte nur den einen nach dem Einstieg; Zusammenfassungen am Ende der Abschnitte wiederholen nur das Gelesene.', $boxes));
         }
-    }
-
-    private static function headingText(string $section): string
-    {
-        if (preg_match(self::HEADING_PATTERN, $section, $match) !== 1) {
-            return '';
-        }
-
-        return trim(html_entity_decode(strip_tags($match[1]), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
     }
 
     /** @param list<array<string, mixed>> $sources */
@@ -267,6 +260,52 @@ final class FormCheck
             if (trim((string) ($medium[$column] ?? '')) === '') {
                 $this->error('media_incomplete', 'media.' . $uid . '.' . $column, sprintf('Beim Medium „%s“ fehlt die Angabe „%s“. Ergänze sie in den Medien-Metadaten.', $uid, $column));
             }
+        }
+    }
+
+    /**
+     * UIDs der Medien im Text, ohne das Titelbild.
+     *
+     * @param array<string, mixed> $snapshot
+     * @return list<string>
+     */
+    private static function inlineMediaUids(array $snapshot): array
+    {
+        $cover = $snapshot['cover_media_uid'] ?? null;
+        $uids = array_unique(self::referencedValues((string) $snapshot['content_html'], 'media'));
+
+        return array_values(array_filter($uids, static fn (string $uid): bool => $uid !== $cover));
+    }
+
+    /** @param list<array{up_to_words: int|null, images: int}> $tiers */
+    private static function minInlineImages(int $words, array $tiers): int
+    {
+        foreach ($tiers as $tier) {
+            if ($tier['up_to_words'] === null || $words <= $tier['up_to_words']) {
+                return (int) $tier['images'];
+            }
+        }
+
+        return 0;
+    }
+
+    private function checkInlineImages(int $count, int $minimum, int $words): void
+    {
+        if ($count < $minimum) {
+            $this->error('too_few_images', 'content_html', sprintf('Im Text stehen %d Bilder (Titelbild nicht mitgezählt), bei %d Wörtern sind mindestens %d verlangt. Binde weitere Bilder ein, die genau das zeigen, worüber der Abschnitt spricht.', $count, $words, $minimum));
+        }
+    }
+
+    /**
+     * @param array<string, mixed> $snapshot
+     * @param array<string, array<string, mixed>> $mediaByUid
+     */
+    private function checkCoverWidth(array $snapshot, array $mediaByUid, int $minWidth): void
+    {
+        $uid = $snapshot['cover_media_uid'] ?? null;
+        $width = is_string($uid) ? ($mediaByUid[$uid]['width'] ?? null) : null;
+        if ($minWidth > 0 && $width !== null && (int) $width < $minWidth) {
+            $this->error('cover_too_small', 'cover_media_uid', sprintf('Das Titelbild ist %d Pixel breit, verlangt sind mindestens %d. Suche eine größere Fassung desselben Motivs.', (int) $width, $minWidth));
         }
     }
 

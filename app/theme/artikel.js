@@ -270,7 +270,7 @@ function setUpEmbeds() {
 
 // ---- Bausteine und Diagramme: eigene Dateien, nur bei Bedarf (Stil auch in der Vorschau) ----
 const COMPONENTS = [
-	['bausteinestil', '.galerie[data-variante], .vergleich, .erklaerbild, .wertung, .zeitstrahl, .akkordeon, .sozial', 'bausteine', '.galerie[data-variante="karussell"], .galerie[data-variante="streifen"], .vergleich, .erklaerbild'],
+	['bausteinestil', '.galerie[data-variante], .vergleich, .erklaerbild, .wertung, .zeitstrahl, .akkordeon, .sozial, .steckbrief', 'bausteine', '.galerie[data-variante="karussell"], .galerie[data-variante="streifen"], .vergleich, .erklaerbild'],
 	['diagrammestil', '.diagramm', 'diagramme', '.diagramm[data-interaktiv]'],
 ];
 

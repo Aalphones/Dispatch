@@ -22,6 +22,7 @@ final class FormCheck
     private const DUPLICATE_PERCENT = 80.0;
     private const MAX_HOTSPOTS = 12;
     private const MAX_STRIPS = 8;
+    private const MAX_FACTS = 8;
     private const DEFAULT_RATING_MAX = 10;
     private const WORDS_PER_MINUTE = 200;
     private const KINDS_WITHOUT_URL = ['book', 'interview', 'other'];
@@ -322,6 +323,9 @@ final class FormCheck
 
         $document = \Dom\HTMLDocument::createFromString('<!doctype html><body>' . $html, LIBXML_NOERROR, 'UTF-8');
 
+        foreach ($document->querySelectorAll('aside.factbox[data-media], div.factbox[data-media]') as $box) {
+            $this->checkFactbox($box, $mediaByUid);
+        }
         foreach ($document->querySelectorAll('figure.before-after') as $figure) {
             $this->checkBeforeAfter($figure, $mediaByUid);
         }
@@ -374,6 +378,21 @@ final class FormCheck
         }
         if ($figure->hasAttribute('data-interactive') && !in_array($chart['type'], ChartRenderer::INTERACTIVE_TYPES, true)) {
             $this->componentInvalid(sprintf('Diagramm %s hat keine Interaktion; entferne data-interactive.', $label));
+        }
+    }
+
+    /** @param array<string, array<string, mixed>> $mediaByUid */
+    private function checkFactbox(\Dom\Element $box, array $mediaByUid): void
+    {
+        $uid = (string) $box->getAttribute('data-media');
+        if (($mediaByUid[$uid]['kind'] ?? null) !== 'image') {
+            $this->componentInvalid('Der Steckbrief braucht ein bekanntes Bild in data-media.');
+        }
+        foreach ($box->querySelectorAll('dl') as $list) {
+            $count = $list->querySelectorAll('dt')->length;
+            if ($count > self::MAX_FACTS) {
+                $this->componentInvalid(sprintf('Ein Steckbrief zeigt höchstens 8 Eckdaten, es sind %d.', $count));
+            }
         }
     }
 

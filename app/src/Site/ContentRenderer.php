@@ -93,6 +93,7 @@ final class ContentRenderer
         // Vorher/Nachher und Erklärpunkte tragen ebenfalls data-media und müssen vor renderFigures() ersetzt sein.
         $this->renderComparisons();
         $this->renderHotspots();
+        $this->renderFactboxes();
         $this->renderFigures();
         $this->renderEmbeds();
         $this->renderQuotes();
@@ -182,6 +183,44 @@ final class ContentRenderer
             }
             $figure->replaceWith($chart);
         }
+    }
+
+    private function renderFactboxes(): void
+    {
+        foreach ($this->select('aside.factbox[data-media], div.factbox[data-media]') as $box) {
+            $uid = (string) $box->getAttribute('data-media');
+            $medium = $this->media[$uid] ?? null;
+            $box->removeAttribute('data-media');
+            if ($medium === null || $medium['kind'] !== 'image') {
+                Log::error('Steckbrief-Medium fehlt oder ist kein Bild', ['post' => $this->postSlug, 'uid' => $uid]);
+                continue;
+            }
+            $this->buildFactbox($box, $medium);
+            $this->hasComponents = true;
+        }
+    }
+
+    /** @param array<string, mixed> $medium */
+    private function buildFactbox(Element $box, array $medium): void
+    {
+        $box->setAttribute('class', trim((string) $box->getAttribute('class') . ' steckbrief'));
+        $text = $this->document->createElement('div');
+        $text->setAttribute('class', 'steckbrief-text');
+        while ($box->firstChild !== null) {
+            $text->appendChild($box->firstChild);
+        }
+        foreach ($text->querySelectorAll('dl') as $list) {
+            $list->setAttribute('class', trim((string) $list->getAttribute('class') . ' steckbrief-daten'));
+        }
+        $figure = $this->document->createElement('figure');
+        $figure->setAttribute('class', 'steckbrief-bild');
+        $figure->appendChild($this->buildPicture($medium, self::SIZES_BY_LAYOUT['left'], false));
+        $caption = $this->buildCaption(null, $medium);
+        if ($caption !== null) {
+            $figure->appendChild($caption);
+        }
+        $box->appendChild($figure);
+        $box->appendChild($text);
     }
 
     private function renderFigures(): void

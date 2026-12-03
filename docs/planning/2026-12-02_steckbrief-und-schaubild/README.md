@@ -8,7 +8,7 @@ Entscheidungen des Inhabers (2026-12-02): Der **Steckbrief erweitert den vorhand
 
 | # | Phase | Datei | Komplexität | Status |
 |---|---|---|---|---|
-| 1 | Steckbrief: Faktenkasten mit Bild und Eckdaten | `phase-1-steckbrief.md` | standard | pending |
+| 1 | Steckbrief: Faktenkasten mit Bild und Eckdaten | `phase-1-steckbrief.md` | standard | complete |
 | 2 | Schaubild: Syntax, Datenleser, Sanitizer, Formprüfung | `phase-2-schaubild-daten.md` | standard | pending |
 | 3 | Schaubild: Anordnung und SVG-Zeichnung | `phase-3-schaubild-zeichnung.md` | heikel | pending |
 | 4 | Doku, ADR, Briefing, Demo-Artikel | `phase-4-doku.md` | mechanisch | pending |

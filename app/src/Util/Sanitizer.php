@@ -439,9 +439,9 @@ final class Sanitizer
             'figure data-embed' => $this->oneOf(self::ALLOWED_EMBEDS, $value),
             'figure data-id' => $this->matching(self::EMBED_ID_PATTERN, $value),
             'figure data-url' => $this->webAddress($value),
-            'div data-media' => in_array('gallery', $classes, true)
+            'div data-media', 'aside data-media' => in_array('gallery', $classes, true) && $element === 'div'
                 ? $this->matching(self::GALLERY_MEDIA_PATTERN, $value)
-                : null,
+                : (in_array('factbox', $classes, true) ? $this->matching(self::MEDIA_PATTERN, $value) : null),
             'th colspan', 'th rowspan', 'td colspan', 'td rowspan' => $this->spanValue($value),
             'th scope' => $this->oneOf(self::ALLOWED_SCOPES, $value),
             'ol start' => $this->matching(self::LIST_START_PATTERN, $value),

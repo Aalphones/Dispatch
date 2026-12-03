@@ -5,6 +5,17 @@
 .text .knopf-rund:active { transform: scale(.94); }
 .text .knopf-rund:disabled { opacity: .4; cursor: default; transform: none; }
 
+/* ---- Steckbrief ---- */
+.steckbrief { display: grid; gap: 1rem; }
+.steckbrief-bild { margin: 0; min-width: 0; }
+.steckbrief-bild img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
+.steckbrief-text { min-width: 0; }
+.steckbrief-daten { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); margin: 0; }
+.steckbrief-daten dt, .steckbrief-daten dd { border-top: 1px solid var(--rule); padding: .4rem 0; overflow-wrap: anywhere; }
+.steckbrief-daten dt { color: var(--ink-3); padding-right: .75rem; }
+.steckbrief-daten dd { margin: 0; }
+@media (min-width: 40rem) { .steckbrief { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
+
 /* ---- Galerie: Mosaik ---- */
 .galerie[data-variante="mosaik"] { --zeile: 8.5rem; grid-template-columns: repeat(3, 1fr); grid-template-rows: none; grid-auto-flow: row dense; }
 .galerie[data-variante="mosaik"] .foto { height: var(--zeile); }

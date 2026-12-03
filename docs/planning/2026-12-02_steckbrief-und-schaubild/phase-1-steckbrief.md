@@ -21,12 +21,14 @@
 
 ## Checkliste
 
-- [ ] `Sanitizer.php`: in `keptAttributeValue()` die Zeile `'div data-media'` erweitern zu `'div data-media', 'aside data-media'`; Wert: `gallery` → `GALLERY_MEDIA_PATTERN`, `factbox` → `MEDIA_PATTERN`, sonst `null`.
-- [ ] `FormCheck.php`: in `checkComponents()` Schleife über `.factbox[data-media]` → neue Methode `checkFactbox(\Dom\Element $box, array $mediaByUid)` nach AK 2; Konstante `MAX_FACTS = 8`.
-- [ ] `ContentRenderer.php`: neue Methoden `renderFactboxes()` und `buildFactbox(Element $box, array $medium): void` (baut um, ersetzt Kinder), Aufruf in `render()` vor `renderFigures()`; Größen `self::SIZES_BY_LAYOUT['left']`.
-- [ ] `bausteine.css` nach AK 5, Versionskopf/Kommentar wie die anderen Abschnitte der Datei.
-- [ ] `artikel.js` nach AK 6.
-- [ ] `style-guide.md` nach AK 7; in der Klassenliste (Zeile 18) bei `factbox` „(mit `data-media` als Steckbrief, siehe „Bausteine“)“ ergänzen.
-- [ ] `php -l` auf `Sanitizer.php`, `FormCheck.php`, `ContentRenderer.php`.
+- [x] `Sanitizer.php`: in `keptAttributeValue()` die Zeile `'div data-media'` erweitern zu `'div data-media', 'aside data-media'`; Wert: `gallery` → `GALLERY_MEDIA_PATTERN`, `factbox` → `MEDIA_PATTERN`, sonst `null`.
+- [x] `FormCheck.php`: in `checkComponents()` Schleife über `.factbox[data-media]` → neue Methode `checkFactbox(\Dom\Element $box, array $mediaByUid)` nach AK 2; Konstante `MAX_FACTS = 8`.
+- [x] `ContentRenderer.php`: neue Methoden `renderFactboxes()` und `buildFactbox(Element $box, array $medium): void` (baut um, ersetzt Kinder), Aufruf in `render()` vor `renderFigures()`; Größen `self::SIZES_BY_LAYOUT['left']`.
+- [x] `bausteine.css` nach AK 5, Versionskopf/Kommentar wie die anderen Abschnitte der Datei.
+- [x] `artikel.js` nach AK 6.
+- [x] `style-guide.md` nach AK 7; in der Klassenliste (Zeile 18) bei `factbox` „(mit `data-media` als Steckbrief, siehe „Bausteine“)“ ergänzen.
+- [x] `php -l` auf `Sanitizer.php`, `FormCheck.php`, `ContentRenderer.php`.
 
 ## Report-Back
+
+PHP-Syntaxprüfung bestanden. Der lokale Build konnte keine Verbindung zu MySQL herstellen; das finale Build-AK bleibt offen. Die Darstellung wurde nicht im Browser geprüft.

@@ -15,7 +15,7 @@
 
 Erlaubt sind genau diese Klassen und eigene Klassen mit dem Präfix `x-` (siehe „Gestaltung mit CSS“); jede andere wird entfernt.
 
-`lead` (Einleitungsabsatz), `tldr` (Kasten „Kurz gesagt“ — der Titel kommt automatisch, `aside` oder `div`), `callout` mit `note`, `warning` oder `key`, `factbox`, `pullquote` (Hervorhebung ohne Quelle), `zitat` (belegtes Zitat, siehe „Zitat“), `stats` mit `stat`, `timeline`, `steps`, `checklist`, `two-col` mit `pros` und `cons`, `compare` (Tabelle), `qa` (Fragen und Antworten, als `dl` mit `dt`/`dd`), `definition`, `details`, `opinion` (Meinung, wird automatisch gekennzeichnet), `update` (Korrektur, wird automatisch gekennzeichnet), `sidenote` (Randnotiz, der Titel kommt automatisch), `dropcap` (Initiale), `gallery`, sowie die Bausteine `before-after`, `hotspots`, `rating`, `accordion` und `highlight` (siehe „Bausteine“) sowie `chart` (Diagramm, siehe „Diagramme“).
+`lead` (Einleitungsabsatz), `tldr` (Kasten „Kurz gesagt“ — der Titel kommt automatisch, `aside` oder `div`), `callout` mit `note`, `warning` oder `key`, `factbox` (mit `data-media` als Steckbrief, siehe „Bausteine“), `pullquote` (Hervorhebung ohne Quelle), `zitat` (belegtes Zitat, siehe „Zitat“), `stats` mit `stat`, `timeline`, `steps`, `checklist`, `two-col` mit `pros` und `cons`, `compare` (Tabelle), `qa` (Fragen und Antworten, als `dl` mit `dt`/`dd`), `definition`, `details`, `opinion` (Meinung, wird automatisch gekennzeichnet), `update` (Korrektur, wird automatisch gekennzeichnet), `sidenote` (Randnotiz, der Titel kommt automatisch), `dropcap` (Initiale), `gallery`, sowie die Bausteine `before-after`, `hotspots`, `rating`, `accordion` und `highlight` (siehe „Bausteine“) sowie `chart` (Diagramm, siehe „Diagramme“).
 
 ## Zitat
 
@@ -57,6 +57,12 @@ Medien kommen aus der Medienbibliothek (`import_media_from_url`, `upload_media`)
 ## Bausteine
 
 Der Server erzeugt aus dieser Syntax das fertige Markup samt Bedienung; eigenes JavaScript oder SVG gibt es nicht; eigenes CSS nur wie unter „Gestaltung mit CSS“. Falsche Werte entfernt der Sanitizer, schief befüllte Bausteine meldet die Formprüfung (`component_invalid`). Jedes Bild öffnet auf der Artikelseite zusätzlich in einer Bildansicht mit Blättern; dafür ist nichts zu schreiben.
+
+- **Steckbrief:** Person, Figur, Spiel oder Ort mit Bild und höchstens 8 Eckdaten auf einen Blick vorstellen. Das Bild zählt als Bild im Text; `aside` und `div` sind gleichwertig.
+
+  ```html
+  <aside class="factbox" data-media="UID"><h3>Glurak</h3><p>Ein Satz Einordnung.</p><dl><dt>Typ</dt><dd>Feuer / Flug</dd><dt>Erstauftritt</dt><dd>1996, Rot und Grün</dd></dl></aside>
+  ```
 
 - **Galerie-Formen:** Mosaik zeigt eine Serie auf einen Blick, Karussell erzählt eine Abfolge Bild für Bild, Bildstreifen lädt zum Stöbern ein und spart Höhe. Karussell und Bildstreifen brauchen mindestens 2 Bilder, Bildstreifen höchstens 8.
 

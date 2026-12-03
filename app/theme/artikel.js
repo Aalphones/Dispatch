@@ -1,4 +1,3 @@
-// Artikelseite: Inhaltsverzeichnis, Fokusmodus, Bildansicht, Zwei-Klick-Videos, Randnotizen, Baustein-Laden.
 const EMBEDS = {
 	youtube: 'https://www.youtube-nocookie.com/embed/',
 	vimeo: 'https://player.vimeo.com/video/',
@@ -268,9 +267,9 @@ function setUpEmbeds() {
 	});
 }
 
-// ---- Bausteine und Diagramme: eigene Dateien, nur bei Bedarf (Stil auch in der Vorschau) ----
+// Bausteine bei Bedarf laden, auch in der Vorschau.
 const COMPONENTS = [
-	['bausteinestil', '.galerie[data-variante], .vergleich, .erklaerbild, .wertung, .zeitstrahl, .akkordeon, .sozial, .steckbrief', 'bausteine', '.galerie[data-variante="karussell"], .galerie[data-variante="streifen"], .vergleich, .erklaerbild'],
+	['bausteinestil', '.galerie[data-variante], .vergleich, .erklaerbild, .wertung, .zeitstrahl, .akkordeon, .sozial, .steckbrief, .schaubild', 'bausteine', '.galerie[data-variante="karussell"], .galerie[data-variante="streifen"], .vergleich, .erklaerbild'],
 	['diagrammestil', '.diagramm', 'diagramme', '.diagramm[data-interaktiv]'],
 ];
 

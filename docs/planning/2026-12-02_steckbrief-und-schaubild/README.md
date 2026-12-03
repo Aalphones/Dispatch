@@ -10,7 +10,7 @@ Entscheidungen des Inhabers (2026-12-02): Der **Steckbrief erweitert den vorhand
 |---|---|---|---|---|
 | 1 | Steckbrief: Faktenkasten mit Bild und Eckdaten | `phase-1-steckbrief.md` | standard | complete |
 | 2 | Schaubild: Syntax, Datenleser, Sanitizer, Formprüfung | `phase-2-schaubild-daten.md` | standard | complete |
-| 3 | Schaubild: Anordnung und SVG-Zeichnung | `phase-3-schaubild-zeichnung.md` | heikel | pending |
+| 3 | Schaubild: Anordnung und SVG-Zeichnung | `phase-3-schaubild-zeichnung.md` | heikel | complete |
 | 4 | Doku, ADR, Briefing, Demo-Artikel | `phase-4-doku.md` | mechanisch | pending |
 
 ## Kontrakt (gespeichertes HTML → ausgeliefertes HTML)
@@ -45,7 +45,7 @@ Entscheidungen des Inhabers (2026-12-02): Der **Steckbrief erweitert den vorhand
 - `data-node`: Schlüssel `^[a-z0-9-]{1,24}$`, eindeutig. `data-from`: kommagetrennte Schlüssel (bei `tree` höchstens einer). Text des `li` = Beschriftung, höchstens 60 Zeichen. `class="highlight"` hebt hervor.
 - Grenzen: 2 bis 24 Knoten, höchstens 6 Knoten je Ebene, höchstens 8 Ebenen.
 
-Ausgabe: `<figure class="schaubild" data-art="ablauf|baum">` mit `<div class="schaubild-flaeche"><svg role="img" aria-label="…" viewBox="…">…</svg></div>`, danach `<details class="schaubild-liste"><summary>Als Liste</summary><ol>…</ol></details>` (Textalternative: je Knoten „Beschriftung ← Vorgänger“) und die `figcaption`. Schief befülltes Schaubild: Renderer entfernt die Figur und schreibt `Log::error` (wie bei Diagrammen), die Formprüfung meldet vorher `component_invalid`.
+Ausgabe: `<figure class="schaubild" data-art="ablauf|baum">` mit `<div class="schaubild-flaeche"><svg role="img" aria-label="…" viewBox="…">…</svg></div>`, danach `<details class="schaubild-liste"><summary>Als Liste</summary><ol>…</ol></details>` (Textalternative: je Knoten „Beschriftung (nach: Vorgänger, …)“) und die `figcaption`. Schief befülltes Schaubild: Renderer entfernt die Figur und schreibt `Log::error` (wie bei Diagrammen), die Formprüfung meldet vorher `component_invalid`.
 
 ## Von mir gesetzt
 

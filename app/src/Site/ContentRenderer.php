@@ -63,6 +63,8 @@ final class ContentRenderer
 
     private int $chartCount = 0;
 
+    private int $diagramCount = 0;
+
     private ChartRenderer $charts;
 
     /**
@@ -78,6 +80,7 @@ final class ContentRenderer
         $this->hasCharts = false;
         $this->hasInteractiveCharts = false;
         $this->chartCount = 0;
+        $this->diagramCount = 0;
         $html = (string) $post['content_html'];
 
         $this->document = HTMLDocument::createFromString('<!doctype html><body>' . $html, LIBXML_NOERROR, 'UTF-8');
@@ -89,6 +92,7 @@ final class ContentRenderer
 
         $css = $this->extractCss($body);
         $this->renderCharts();
+        $this->renderDiagrams();
         $this->renderGalleries();
         // Vorher/Nachher und Erklärpunkte tragen ebenfalls data-media und müssen vor renderFigures() ersetzt sein.
         $this->renderComparisons();
@@ -182,6 +186,23 @@ final class ContentRenderer
                 $chart->insertBefore($this->charts->patterns(), $chart->firstChild);
             }
             $figure->replaceWith($chart);
+        }
+    }
+
+    private function renderDiagrams(): void
+    {
+        foreach ($this->select('figure.diagram') as $figure) {
+            $data = DiagramData::fromFigure($figure);
+            if ($data['errors'] !== []) {
+                Log::error('Schaubild hat Formfehler und entfällt', ['post' => $this->postSlug, 'errors' => $data['errors']]);
+                $figure->remove();
+
+                continue;
+            }
+
+            $renderer = new DiagramRenderer($this->document, ++$this->diagramCount);
+            $figure->replaceWith($renderer->render($data, $this->firstChildNamed($figure, 'figcaption')));
+            $this->hasComponents = true;
         }
     }
 

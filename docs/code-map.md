@@ -61,6 +61,8 @@ Seitentypen der öffentlichen Website: `app/templates/<seitentyp>.php` (home, ar
 
 ## Faustregeln
 
+- Schaubilder (`figure.diagram`): `Site/DiagramData.php` prüft Knoten und Verbindungen, `Site/DiagramRenderer.php` zeichnet SVG und Textalternative, `Site/ContentRenderer.php` bindet beides in die Artikelausgabe ein. Die Stile stehen in `app/theme/bausteine.css`.
+
 - Fachliche Funktion? → zuerst `Domain/<X>Service.php`, dann als Tool in `Mcp/Tools/<X>Tools.php`; die API ruft denselben Service.
 - Kennt die Funktion HTTP? → gehört in `Mcp/`, `Api/` oder `OAuth/`, nie in `Domain/`.
 - Erzeugt etwas eine öffentliche Datei? → nur `Site/` schreibt in die Wurzel, und nur über das Manifest.

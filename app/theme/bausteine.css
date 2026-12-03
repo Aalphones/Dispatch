@@ -176,3 +176,24 @@
 .sozial-karte .einbettung-start::before, .sozial-karte .einbettung-start::after { content: none; }
 .sozial-original { font-size: .85rem; color: var(--ink-2); }
 .einbettung.sozial iframe { width: 100%; aspect-ratio: auto; background: var(--paper); }
+
+/* ================= Schaubild ================= */
+.schaubild-flaeche { overflow-x: auto; }
+.schaubild-flaeche svg { display: block; width: 100%; max-width: 100%; height: auto; }
+.schaubild[data-breit] svg { min-width: 560px; max-width: none; }
+.schaubild-knoten rect { fill: var(--paper-2); stroke: var(--rule-strong); stroke-width: 1.5; }
+.schaubild-knoten text { fill: var(--ink); font: 13px var(--sans); }
+.schaubild-knoten.highlight rect { stroke: var(--accent-ink); stroke-width: 2; }
+.schaubild-knoten.highlight text { fill: var(--accent-ink); }
+.schaubild-pfeil { fill: none; stroke: var(--ink-3); stroke-width: 1.5; }
+.schaubild-spitze { fill: var(--ink-3); }
+.schaubild-liste { margin-block: .5rem; }
+.schaubild-liste summary { cursor: pointer; }
+
+@media print {
+  .schaubild-flaeche { overflow: visible; break-inside: avoid; }
+  .schaubild[data-breit] svg { min-width: 0; max-width: 100%; }
+  .schaubild-knoten rect { fill: #fff; }
+  .schaubild-knoten rect, .schaubild-knoten.highlight rect, .schaubild-pfeil { stroke: #000; }
+  .schaubild-knoten text, .schaubild-knoten.highlight text, .schaubild-spitze { fill: #000; }
+}

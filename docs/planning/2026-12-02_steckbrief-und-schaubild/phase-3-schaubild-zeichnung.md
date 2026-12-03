@@ -25,10 +25,12 @@
 
 ## Checkliste
 
-- [ ] `DiagramRenderer.php` nach AK 1–3.
-- [ ] `ContentRenderer.php` nach AK 4 (`use`-Zeile, Zähler `diagramCount` in `render()` zurücksetzen).
-- [ ] `bausteine.css`, `artikel.js` nach AK 5–6.
-- [ ] Probe: die fünf Figuren aus Phase 2 plus ein Ablauf mit Verzweigung und Zusammenführung und ein Knoten mit 60 Zeichen über `ContentRenderer` rendern, SVG als Datei in den Scratchpad schreiben und im Browser ansehen (hell und dunkel). Kreuzen Pfeile Kästen, Schwerpunkt-Sortierung prüfen, nicht Abstände raten.
-- [ ] `php -l` auf alle geänderten Dateien.
+- [x] `DiagramRenderer.php` nach AK 1–3.
+- [x] `ContentRenderer.php` nach AK 4, mit je Artikel zurückgesetztem `diagramCount`. Beide Klassen stehen im selben Namensraum.
+- [x] `bausteine.css`, `artikel.js` nach AK 5–6.
+- [x] Fünf Figuren aus Phase 2, Verzweigung mit Zusammenführung und 60-Zeichen-Knoten sowie breite Ebene über `ContentRenderer` geprüft. SVG im Scratchpad gespeichert. Browserprüfung in Hell und Dunkel sowie Messung der Pfeile gegen die Kästen erfolgreich.
+- [x] `php -l` auf beiden geänderten PHP-Dateien und Syntaxprüfung des JS-Moduls erfolgreich.
 
 ## Report-Back
+
+Status: complete. Pfeile über mehrere Ebenen laufen durch den Außenrand und biegen in den Reihenlücken ab. Bei dichten Abläufen können Pfeile einander überlagern. Die Textalternative trennt die Vorgänger je Knoten. `bausteine.css` hat 18 307 Byte. Der lokale Website-Build scheitert weiterhin an der abgelehnten MySQL-Verbindung.

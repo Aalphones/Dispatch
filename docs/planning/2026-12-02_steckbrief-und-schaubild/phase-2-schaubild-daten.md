@@ -22,10 +22,10 @@
 
 ## Checkliste
 
-- [ ] `Sanitizer.php`: `'diagram'` in die Klassenliste; drei Zeilen in `keptAttributeValue()` nach AK 1 (Konstanten `DIAGRAM_KINDS`, `NODE_PATTERN`, `NODE_LIST_PATTERN`).
-- [ ] `DiagramData.php` nach AK 2, Docblock in der Art von `ChartData`.
-- [ ] `FormCheck.php` nach AK 3.
-- [ ] Probe-Skript im Scratchpad (nicht im Repo): fünf Figuren (gültiger Ablauf mit Zusammenführung, gültiger Baum, Kreis, zwei Wurzeln im Baum, 25 Knoten) durch `DiagramData::fromFigure()` schicken und Fehlerlisten ansehen.
-- [ ] `php -l` auf alle geänderten Dateien.
+- [x] `Sanitizer.php`: `'diagram'` in die Klassenliste; drei Zeilen in `keptAttributeValue()` nach AK 1 (Konstanten `DIAGRAM_KINDS`, `NODE_PATTERN`, `NODE_LIST_PATTERN`).
+- [x] `DiagramData.php` nach AK 2, Docblock in der Art von `ChartData`.
+- [x] `FormCheck.php` nach AK 3.
+- [x] Probe-Skript im Scratchpad (nicht im Repo): fünf Figuren (gültiger Ablauf mit Zusammenführung, gültiger Baum, Kreis, zwei Wurzeln im Baum, 25 Knoten) durch `DiagramData::fromFigure()` schicken und Fehlerlisten ansehen.
+- [x] `php -l` auf alle geänderten Dateien.
 
 ## Report-Back

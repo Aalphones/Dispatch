@@ -341,6 +341,11 @@ final class FormCheck
         foreach ($document->querySelectorAll('figure.chart') as $figure) {
             $this->checkChart($figure);
         }
+        foreach ($document->querySelectorAll('figure.diagram') as $figure) {
+            foreach (\Dispatch\Site\DiagramData::fromFigure($figure)['errors'] as $error) {
+                $this->componentInvalid('Schaubild: ' . $error);
+            }
+        }
         foreach ($document->querySelectorAll('figure[data-embed][data-url]') as $figure) {
             $provider = (string) $figure->getAttribute('data-embed');
             if (isset(SocialEmbed::PROVIDERS[$provider]) && SocialEmbed::parse($provider, (string) $figure->getAttribute('data-url')) === null) {

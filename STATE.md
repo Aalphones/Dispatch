@@ -1,8 +1,8 @@
 # STATE
 
 **Aktiver Plan:** `docs/planning/2026-12-02_steckbrief-und-schaubild/`
-**Phase:** 1/4 abgeschlossen; lokaler Build scheitert an fehlender MySQL-Verbindung.
-**Nächster Schritt:** Phase 2 umsetzen; finalen Build bei verfügbarer Datenbank nachholen.
+**Phase:** 2/4 abgeschlossen; lokaler Build scheitert an fehlender MySQL-Verbindung.
+**Nächster Schritt:** Phase 3 umsetzen; finalen Build bei verfügbarer Datenbank nachholen.
 
 **Weiterer Plan:** `docs/planning/2026-11-16_dispatch-dark-botanical/`
 **Stand:** 4/4 abgeschlossen (Code und Doku); offen nur Sichtprüfung an der Demo-Site (finale AK 7)

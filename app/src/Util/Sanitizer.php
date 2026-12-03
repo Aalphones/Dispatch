@@ -41,7 +41,7 @@ final class Sanitizer
         'lead', 'tldr', 'callout', 'note', 'warning', 'key', 'factbox', 'pullquote', 'zitat', 'zitat-wer', 'stats', 'stat',
         'timeline', 'steps', 'checklist', 'two-col', 'pros', 'cons', 'compare', 'qa', 'definition',
         'details', 'opinion', 'update', 'sidenote', 'dropcap', 'gallery',
-        'before-after', 'hotspots', 'rating', 'accordion', 'highlight', 'chart',
+        'before-after', 'hotspots', 'rating', 'accordion', 'highlight', 'chart', 'diagram',
     ];
 
     public const CHART_TYPES = [
@@ -49,6 +49,9 @@ final class Sanitizer
         'waterfall', 'heatmap', 'calendar', 'sankey', 'treemap', 'bubble', 'map',
     ];
     public const CHART_MAPS = ['de', 'welt'];
+    public const DIAGRAM_KINDS = ['flow', 'tree'];
+    public const NODE_PATTERN = '/^[a-z0-9-]{1,24}\z/';
+    public const NODE_LIST_PATTERN = '/^[a-z0-9-]{1,24}(,[a-z0-9-]{1,24}){0,5}\z/';
     private const UNIT_PATTERN = '/^[^<>"|]{1,12}\z/u';
 
     private const GALLERY_VARIANTS = ['mosaic', 'carousel', 'strips'];
@@ -400,6 +403,9 @@ final class Sanitizer
     private function keptAttributeValue(string $element, string $attribute, string $value, array $classes): ?string
     {
         return match ($element . ' ' . $attribute) {
+            'figure data-kind' => in_array('diagram', $classes, true) ? $this->oneOf(self::DIAGRAM_KINDS, $value) : null,
+            'li data-node' => $this->matching(self::NODE_PATTERN, $value),
+            'li data-from' => $this->matching(self::NODE_LIST_PATTERN, $value),
             'a href' => $this->safeHref($value),
             'a title', 'abbr title' => $value,
             'blockquote cite' => $this->webAddress($value),

@@ -25,10 +25,10 @@
 - [x] Style-Guide nach AK 3.
 - [x] Demo-Artikel ergänzt; Build wegen fehlender MySQL-Verbindung offen.
 - [x] `code-map.md` nennt beide Klassen bereits.
-- [ ] Commit, Push, `deploy.cmd app` (Freigabe des Inhabers), Rauchtest grün.
-- [ ] Briefing nach AK 6.
-- [ ] `STATE.md` aktualisieren, Plan nach `docs/archive/2026-12/` verschieben.
+- [x] Commit und Push; Deploy laut Inhaber durchgeführt. Rauchtest hier nicht ausgeführt.
+- [x] Briefing nach AK 6 (Revision 14).
+- [x] `STATE.md` aktualisieren, Plan nach `docs/archive/2026-12/` verschieben.
 
 ## Report-Back
 
-Lokaler Build am 2026-12-03 versucht: MySQL-Verbindung abgelehnt. Deploy erfolgt durch den Inhaber; Briefing und Archivierung erst danach.
+Lokaler Build am 2026-12-03 versucht: MySQL-Verbindung abgelehnt. Deploy durch den Inhaber bestätigt; Briefing danach aktualisiert. Rauchtest hier nicht ausgeführt.

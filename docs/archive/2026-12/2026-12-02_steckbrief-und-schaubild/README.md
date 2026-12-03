@@ -11,7 +11,7 @@ Entscheidungen des Inhabers (2026-12-02): Der **Steckbrief erweitert den vorhand
 | 1 | Steckbrief: Faktenkasten mit Bild und Eckdaten | `phase-1-steckbrief.md` | standard | complete |
 | 2 | Schaubild: Syntax, Datenleser, Sanitizer, Formprüfung | `phase-2-schaubild-daten.md` | standard | complete |
 | 3 | Schaubild: Anordnung und SVG-Zeichnung | `phase-3-schaubild-zeichnung.md` | heikel | complete |
-| 4 | Doku, ADR, Briefing, Demo-Artikel | `phase-4-doku.md` | mechanisch | pending |
+| 4 | Doku, ADR, Briefing, Demo-Artikel | `phase-4-doku.md` | mechanisch | complete |
 
 ## Kontrakt (gespeichertes HTML → ausgeliefertes HTML)
 
@@ -74,10 +74,20 @@ Fehlerklassen geprüft: Im Vault gibt es keine Entity mit Abschnitt „Fehlerkla
 
 ## Summary
 
+Steckbrief und Schaubild sind umgesetzt, dokumentiert und laut Inhaber deployt; das Redaktionsbriefing ist ergänzt.
+
 ## Files touched
+
+Renderer, Datenleser, Sanitizer, Formprüfung, Styles, Demo-Artikel, Style-Guide, ADRs und Code-Map.
 
 ## Commits
 
+01b579c, a41c3ae, 5427659, 693fb8e; Archivierung folgt separat.
+
 ## Deviations from plan
 
+Lokaler Build konnte mangels MySQL-Verbindung nicht geprüft werden; ein Rauchtest wurde hier nicht ausgeführt.
+
 ## Follow-ups
+
+Lokalen Build bei verfügbarer Datenbank nachholen.

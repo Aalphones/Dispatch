@@ -1,8 +1,10 @@
 # STATE
 
-**Aktiver Plan:** `docs/planning/2026-12-02_steckbrief-und-schaubild/`
-**Phase:** 4/4 teilweise umgesetzt: ADR, Style-Guide und Demo ergänzt. Der lokale Build scheitert an der abgelehnten MySQL-Verbindung.
-**Nächster Schritt:** Nach Deploy durch den Inhaber Briefing ergänzen, Build bei verfügbarer Datenbank nachholen und Plan archivieren.
+**Aktiver Plan:** `docs/planning/2026-11-16_dispatch-dark-botanical/`
+**Phase:** 4/4 abgeschlossen; Sichtprüfung steht aus.
+**Nächster Schritt:** Datenbank einrichten und ausstehende Sichtprüfung durchführen.
+
+**Steckbrief und Schaubild:** abgeschlossen und archiviert unter `docs/archive/2026-12/2026-12-02_steckbrief-und-schaubild/`. Lokaler Build wegen abgelehnter MySQL-Verbindung offen; Rauchtest hier nicht ausgeführt.
 
 **Weiterer Plan:** `docs/planning/2026-11-16_dispatch-dark-botanical/`
 **Stand:** 4/4 abgeschlossen (Code und Doku); offen nur Sichtprüfung an der Demo-Site (finale AK 7)

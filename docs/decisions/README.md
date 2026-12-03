@@ -39,3 +39,4 @@ Nummeriert, chronologisch. Eine akzeptierte ADR wird nicht mehr umgeschrieben ‚Ä
 | 033 | [Social-Einbettungen ohne Plattform-Skript](033-social-einbettungen.md) | Akzeptiert |
 | 034 | [HTML und CSS f√ºr Agenten](034-agenten-css.md) | Akzeptiert |
 | 035 | [Dark-Botanical-Gestaltung und lokale Marken-Assets](035-dark-botanical-design-und-marken-assets.md) | Akzeptiert |
+| 038 | [Steckbrief und Schaubild](038-steckbrief-und-schaubild.md) | Akzeptiert |

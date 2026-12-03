@@ -13,7 +13,7 @@
 
 ## Klassen für Gestaltungsmittel
 
-Erlaubt sind genau diese Klassen und eigene Klassen mit dem Präfix `x-` (siehe „Gestaltung mit CSS“); jede andere wird entfernt.
+Erlaubt sind genau diese Klassen und eigene Klassen mit dem Präfix `x-` (siehe „Gestaltung mit CSS“); jede andere wird entfernt. `diagram` kennzeichnet ein Schaubild (siehe „Bausteine“).
 
 `lead` (Einleitungsabsatz), `tldr` (Kasten „Kurz gesagt“ — der Titel kommt automatisch, `aside` oder `div`), `callout` mit `note`, `warning` oder `key`, `factbox` (mit `data-media` als Steckbrief, siehe „Bausteine“), `pullquote` (Hervorhebung ohne Quelle), `zitat` (belegtes Zitat, siehe „Zitat“), `stats` mit `stat`, `timeline`, `steps`, `checklist`, `two-col` mit `pros` und `cons`, `compare` (Tabelle), `qa` (Fragen und Antworten, als `dl` mit `dt`/`dd`), `definition`, `details`, `opinion` (Meinung, wird automatisch gekennzeichnet), `update` (Korrektur, wird automatisch gekennzeichnet), `sidenote` (Randnotiz, der Titel kommt automatisch), `dropcap` (Initiale), `gallery`, sowie die Bausteine `before-after`, `hotspots`, `rating`, `accordion` und `highlight` (siehe „Bausteine“) sowie `chart` (Diagramm, siehe „Diagramme“).
 
@@ -62,6 +62,13 @@ Der Server erzeugt aus dieser Syntax das fertige Markup samt Bedienung; eigenes 
 
   ```html
   <aside class="factbox" data-media="UID"><h3>Glurak</h3><p>Ein Satz Einordnung.</p><dl><dt>Typ</dt><dd>Feuer / Flug</dd><dt>Erstauftritt</dt><dd>1996, Rot und Grün</dd></dl></aside>
+  ```
+
+- **Schaubild:** Ablauf, Entwicklung, Stammbaum oder Hierarchie darstellen; Zahlenreihen gehören in `chart`. `data-kind` ist `flow` oder `tree`. Jeder Knoten hat einen eindeutigen Schlüssel aus 1 bis 24 Kleinbuchstaben, Ziffern oder Bindestrichen (`data-node`), höchstens 60 Zeichen Beschriftung und optional kommagetrennte Vorgänger (`data-from`). `highlight` hebt einen Knoten hervor. Ein Ablauf darf mehrere Vorgänger haben, aber keine Kreise; ein Baum hat genau eine Wurzel und höchstens einen Vorgänger je Knoten. Es gelten 2 bis 24 Knoten, höchstens 6 je Ebene und höchstens 8 Ebenen.
+
+  ```html
+  <figure class="diagram" data-kind="flow"><ol><li data-node="ei">Ei</li><li data-node="raupe" data-from="ei">Raupe</li><li data-node="falter" data-from="raupe" class="highlight">Falter</li></ol><figcaption>Entwicklung</figcaption></figure>
+  <figure class="diagram" data-kind="tree"><ol><li data-node="wurzel">Familie</li><li data-node="kind" data-from="wurzel">Kind</li></ol><figcaption>Stammbaum</figcaption></figure>
   ```
 
 - **Galerie-Formen:** Mosaik zeigt eine Serie auf einen Blick, Karussell erzählt eine Abfolge Bild für Bild, Bildstreifen lädt zum Stöbern ein und spart Höhe. Karussell und Bildstreifen brauchen mindestens 2 Bilder, Bildstreifen höchstens 8.

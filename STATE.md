@@ -1,8 +1,8 @@
 # STATE
 
 **Aktiver Plan:** `docs/planning/2026-12-02_steckbrief-und-schaubild/`
-**Phase:** 3/4 abgeschlossen. SVG-Anordnung und Pfeile im Browser geprüft. Der lokale Build scheitert an der abgelehnten MySQL-Verbindung.
-**Nächster Schritt:** Phase 4 mit ADR, Style-Guide, Briefing und Demo-Artikel umsetzen. Finalen Build bei verfügbarer Datenbank nachholen.
+**Phase:** 4/4 teilweise umgesetzt: ADR, Style-Guide und Demo ergänzt. Der lokale Build scheitert an der abgelehnten MySQL-Verbindung.
+**Nächster Schritt:** Nach Deploy durch den Inhaber Briefing ergänzen, Build bei verfügbarer Datenbank nachholen und Plan archivieren.
 
 **Weiterer Plan:** `docs/planning/2026-11-16_dispatch-dark-botanical/`
 **Stand:** 4/4 abgeschlossen (Code und Doku); offen nur Sichtprüfung an der Demo-Site (finale AK 7)

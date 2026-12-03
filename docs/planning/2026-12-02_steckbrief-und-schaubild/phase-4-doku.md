@@ -20,13 +20,15 @@
 
 ## Checkliste
 
-- [ ] ADR-038 und Index nach AK 1.
-- [ ] ADR-032 nach AK 2.
-- [ ] Style-Guide nach AK 3.
-- [ ] Demo-Artikel nach AK 4.
-- [ ] `code-map.md` nach AK 5.
+- [x] ADR-038 und Index nach AK 1.
+- [x] ADR-032 nach AK 2.
+- [x] Style-Guide nach AK 3.
+- [x] Demo-Artikel ergänzt; Build wegen fehlender MySQL-Verbindung offen.
+- [x] `code-map.md` nennt beide Klassen bereits.
 - [ ] Commit, Push, `deploy.cmd app` (Freigabe des Inhabers), Rauchtest grün.
 - [ ] Briefing nach AK 6.
 - [ ] `STATE.md` aktualisieren, Plan nach `docs/archive/2026-12/` verschieben.
 
 ## Report-Back
+
+Lokaler Build am 2026-12-03 versucht: MySQL-Verbindung abgelehnt. Deploy erfolgt durch den Inhaber; Briefing und Archivierung erst danach.

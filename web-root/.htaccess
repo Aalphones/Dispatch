@@ -1,6 +1,6 @@
 # Wurzel von quantum-canvas.de — gehoert DISPATCH (ADR-003), hochgeladen von DISPATCHs deploy.cmd.
 # Jede Regel hier vererbt sich in /card/, /api/, /backend/ (CardMaker), /scanner/ (CamScanner)
-# und /garage/, /garage-app/ (GARAGE).
+# sowie /garage/, /garage-app/ (GARAGE) und /tresor/, /tresor-app/ (Tresor).
 # Global nur HTTPS, -Indexes, DirectoryIndex; alles Blog-Spezifische nur in Bloecken, die die Nachbarn ausnehmen.
 Options -Indexes
 DirectoryIndex index.html
@@ -21,7 +21,7 @@ RewriteRule ^\.well-known/oauth-(protected-resource|authorization-server)(/.*)?$
 RewriteRule ^(feed|sitemap)\.xml$ dispatch/index.php [L]
 
 # Blog-Regeln: nie fuer die Nachbarordner.
-<If "%{REQUEST_URI} !~ m#^/(card|api|backend|scanner|garage|garage-app)(/|$)#">
+<If "%{REQUEST_URI} !~ m#^/(card|api|backend|scanner|garage|garage-app|tresor|tresor-app)(/|$)#">
     ErrorDocument 404 /404.html
     <IfModule mod_headers.c>
         Header always set X-Content-Type-Options "nosniff"
@@ -38,7 +38,7 @@ RewriteRule ^(feed|sitemap)\.xml$ dispatch/index.php [L]
 </If>
 
 # HTML des Blogs kurz cachen, Nachbarn und Bruecke ausgenommen.
-<If "%{REQUEST_URI} !~ m#^/(card|api|backend|scanner|garage|garage-app|dispatch|dispatch-app)(/|$)#&& %{REQUEST_URI} =~ m#(/|\.html)$#">
+<If "%{REQUEST_URI} !~ m#^/(card|api|backend|scanner|garage|garage-app|tresor|tresor-app|dispatch|dispatch-app)(/|$)#&& %{REQUEST_URI} =~ m#(/|\.html)$#">
     <IfModule mod_headers.c>
         Header set Cache-Control "public, max-age=300"
     </IfModule>

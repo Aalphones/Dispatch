@@ -195,7 +195,7 @@ figcaption .nachweis { color: var(--ink-3); }
 .text h2 { font-size: 1.65rem; line-height: 1.2; margin: 2.6rem 0 .9rem; text-wrap: balance; clear: both; }
 .lead { font-size: 1.28rem; line-height: 1.5; }
 .dropcap::first-letter { float: left; font-size: 4.2em; line-height: .82; padding: .05em .08em 0 0; color: var(--accent-ink); font-weight: 700; }
-.tldr, .sidenote { font: .84rem/1.5 var(--sans); color: var(--ink-2); background: var(--paper-2); border-radius: 10px; padding: .8rem .95rem .85rem; box-shadow: inset 3px 0 0 var(--accent-ink); }
+.tldr, .sidenote { font: .84rem/1.5 var(--sans); color: var(--ink-2); background: var(--paper-2); border-radius: 0 10px 10px 0; padding: .8rem .95rem .85rem; box-shadow: inset 3px 0 0 var(--accent-ink); }
 .kurz-titel { display: flex; align-items: center; gap: .35rem; font: 700 .66rem var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: .3rem; }
 .tldr:first-child { background: var(--accent-soft); }
 .tldr > :last-child, .sidenote > :last-child { margin-bottom: 0; }
@@ -516,7 +516,7 @@ body.fokus .abb[data-layout="left"], body.fokus .abb[data-layout="right"] { floa
 .text details:not(.iv-mobil)[open] > summary::after { transform: rotate(225deg); }
 .text details:not(.iv-mobil)[open] { padding-bottom: .4rem; }
 
-.opinion, .update { position: relative; background: var(--paper-2); border-radius: 10px; padding: 1.9rem 1.1rem .9rem; font-size: 1rem; }
+.opinion, .update { position: relative; background: var(--paper-2); border-radius: 0 10px 10px 0; padding: 1.9rem 1.1rem .9rem; font-size: 1rem; }
 .opinion::before, .update::before { position: absolute; top: .6rem; left: 1.1rem; font: 700 .66rem var(--sans); letter-spacing: .09em; text-transform: uppercase; }
 .opinion { box-shadow: inset 3px 0 0 var(--warn); }
 .opinion::before { content: "Meinung"; color: var(--warn); }

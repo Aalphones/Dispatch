@@ -1,6 +1,6 @@
 # Wurzel von quantum-canvas.de — gehoert DISPATCH (ADR-003), hochgeladen von DISPATCHs deploy.cmd.
 # Jede Regel hier vererbt sich in /card/, /api/, /backend/ (CardMaker), /scanner/ (CamScanner)
-# sowie /garage/, /garage-app/ (GARAGE) und /tresor/, /tresor-app/ (Tresor).
+# sowie /garage/, /garage-app/ (GARAGE) und /tresor/, /tresor-app/ (Tresor); GARAGE und Tresor bekommen dazu ihre OAuth-Discovery.
 # Global nur HTTPS, -Indexes, DirectoryIndex; alles Blog-Spezifische nur in Bloecken, die die Nachbarn ausnehmen.
 Options -Indexes
 DirectoryIndex index.html
@@ -13,6 +13,10 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 # OAuth-Discovery von GARAGE (Aussteller https://quantum-canvas.de/garage, Pfad-Suffix nach RFC 9728/8414)
 # geht an GARAGEs Bruecke - muss vor der DISPATCH-Regel stehen, die sonst alles unter oauth-* nimmt (ADR-001).
 RewriteRule ^\.well-known/(oauth-protected-resource|oauth-authorization-server|openid-configuration)/garage(/.*)?$ garage/index.php [L]
+
+# OAuth-Discovery von Tresor (Aussteller https://quantum-canvas.de/tresor, Pfad-Suffix nach RFC 9728/8414)
+# geht an Tresors Bruecke - muss vor der DISPATCH-Regel stehen (ADR-001).
+RewriteRule ^\.well-known/(oauth-protected-resource|oauth-authorization-server|openid-configuration)/tresor(/.*)?$ tresor/index.php [L]
 
 # OAuth-Discovery liegt an der Wurzel, beantwortet wird sie von der Bruecke (ADR-001).
 RewriteRule ^\.well-known/oauth-(protected-resource|authorization-server)(/.*)?$ dispatch/index.php [L]

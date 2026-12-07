@@ -49,3 +49,7 @@ www/
 ## Nachtrag 2026-11-16: GARAGE
 
 GARAGE (Fahrzeugakte, eigenes Repository) belegt `/garage/` (Brücke und Oberfläche) und `/garage-app/` (gesperrter Code). Beide Namen stehen in `reserved_top_level`, in `robots.txt` und in den Ausnahmen der Wurzel-`.htaccess`. GARAGE hat einen eigenen OAuth-Aussteller `https://quantum-canvas.de/garage`; die Wurzel-`.htaccess` leitet `/.well-known/{oauth-protected-resource,oauth-authorization-server,openid-configuration}/garage…` an `garage/index.php`, vor der eigenen Discovery-Regel. DISPATCHs Discovery an der Wurzel bleibt unverändert.
+
+## Nachtrag 2026-12-07: Tresor
+
+Tresor (Sammlungsverwaltung, eigenes Repository) belegt `/tresor/` (Brücke und Oberfläche) und `/tresor-app/` (gesperrter Code). Beide Namen stehen in `reserved_top_level` und in den Ausnahmen der Wurzel-`.htaccess`. Tresor hat einen eigenen OAuth-Aussteller `https://quantum-canvas.de/tresor`; die Wurzel-`.htaccess` leitet `/.well-known/{oauth-protected-resource,oauth-authorization-server,openid-configuration}/tresor…` an `tresor/index.php`, vor der eigenen Discovery-Regel.

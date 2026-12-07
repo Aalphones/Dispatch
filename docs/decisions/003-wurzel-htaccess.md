@@ -27,3 +27,7 @@ Apache vererbt die Regeln einer `.htaccess` in alle Unterordner: Header, `ErrorD
 - `garage` und `garage-app` stehen in beiden `<If>`-Ausnahmen (Blog-Regeln, HTML-Cache); dazu die Discovery-Umleitung für GARAGE (ADR-001, Nachtrag).
 - Der Rauchtest von `deploy.cmd` prüft zusätzlich die Header: Die Startseite muss die Blog-CSP tragen (Gegenprobe), jede Adresse aus `NEIGHBOR_URLS` darf sie nicht tragen. Merkmal ist die Freigabe für `youtube-nocookie` in `frame-src`.
 - `NEIGHBOR_URLS` enthält `/garage/` und `/garage/api/health`. Beim ersten Mal also erst GARAGE deployen, dann DISPATCH.
+
+## Nachtrag 2026-12-07: Tresor
+
+- `tresor` und `tresor-app` stehen in beiden `<If>`-Ausnahmen; dazu die Discovery-Umleitung für Tresor (ADR-001, Nachtrag).

@@ -339,7 +339,7 @@ final class PostService
         }
 
         unset($published['revision'], $published['categories'], $snapshot['revision'], $snapshot['categories']);
-        if ($published !== $snapshot) {
+        if ($this->canonicalSnapshot($published) !== $this->canonicalSnapshot($snapshot)) {
             return $result;
         }
 
@@ -354,6 +354,20 @@ final class PostService
         }
 
         return new FormCheckResult($errors, $warnings, $result->metrics);
+    }
+
+    /** @param array<mixed> $value @return array<mixed> */
+    private function canonicalSnapshot(array $value): array
+    {
+        foreach ($value as $key => $item) {
+            if (is_array($item)) {
+                $value[$key] = $this->canonicalSnapshot($item);
+            }
+        }
+        if (!array_is_list($value)) {
+            ksort($value);
+        }
+        return $value;
     }
 
     /** @return array<string, mixed> der Artikel nach dem Übergang */

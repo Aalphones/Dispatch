@@ -119,17 +119,18 @@
 .text .akkordeon details > :not(summary) { margin: 0 0 .9rem; color: var(--ink-2); }
 
 /* ---- Zeitstrahl (ohne Skript) ---- */
-.text .zeitstrahl { --datum: 5.5rem; list-style: none; padding: 0; margin: 1.6rem 0; font: .95rem/1.5 var(--sans); }
-.text .zeitstrahl > li { position: relative; display: grid; grid-template-columns: var(--datum) 1.8rem 1fr; margin: 0; padding: 0 0 1.2rem; }
-.text .zeitstrahl > li::before { content: ""; grid-column: 2; grid-row: 1; justify-self: center; position: relative; z-index: 1; width: .75rem; height: .75rem; margin-top: .35rem; border-radius: 50%; border: 2px solid var(--accent-ink); background: var(--paper); }
-.text .zeitstrahl > li::after { content: ""; position: absolute; left: calc(var(--datum) + .9rem - 1px); top: .5rem; bottom: -.5rem; width: 2px; background: var(--rule); }
+/* Die Datumsspalte gilt für alle Einträge gemeinsam (subgrid) und richtet sich nach dem längsten Datum. */
+.text .zeitstrahl { display: grid; grid-template-columns: fit-content(11rem) 1.8rem 1fr; list-style: none; padding: 0; margin: 1.6rem 0; font: .95rem/1.5 var(--sans); }
+.text .zeitstrahl > li { position: relative; display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; margin: 0; padding: 0 0 1.2rem; }
+.text .zeitstrahl > li::before { content: ""; grid-column: 2; grid-row: 1; justify-self: center; align-self: start; position: relative; z-index: 1; width: .75rem; height: .75rem; margin-top: .35rem; border-radius: 50%; border: 2px solid var(--accent-ink); background: var(--paper); }
+.text .zeitstrahl > li::after { content: ""; grid-column: 2; grid-row: 1; justify-self: center; width: 2px; margin: .5rem 0 -1.7rem; background: var(--rule); }
 .text .zeitstrahl > li:last-child { padding-bottom: 0; }
 .text .zeitstrahl > li:last-child::after { display: none; }
 .text .zeitstrahl > li.markiert::before { background: var(--accent-ink); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-ink) 20%, transparent); }
 .zeitstrahl-datum { grid-column: 1; grid-row: 1; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent-ink); overflow-wrap: anywhere; }
 .zeitstrahl-text { grid-column: 3; grid-row: 1; color: var(--ink-2); min-width: 0; }
-.zeitstrahl-text b { display: block; color: var(--ink); }
-.zeitstrahl li.markiert .zeitstrahl-text b { color: var(--accent-ink); }
+.zeitstrahl-text b { color: var(--ink); }
+.zeitstrahl-text > b:first-child::after { content: " –"; }
 
 /* ---- schmal ---- */
 @media (max-width: 46rem) {
@@ -150,9 +151,9 @@
   .wertung ul { grid-template-columns: 1fr; gap: .7rem; }
   .wertung li { grid-column: auto; grid-template-columns: 1fr auto; grid-template-areas: "name wert" "balken balken"; gap: .3rem 1rem; }
   .wertung-name { grid-area: name; } .wertung-wert { grid-area: wert; } .wertung meter { grid-area: balken; }
-  .text .zeitstrahl > li { grid-template-columns: 1.6rem 1fr; }
-  .text .zeitstrahl > li::before { grid-column: 1; }
-  .text .zeitstrahl > li::after { left: calc(.8rem - 1px); }
+  .text .zeitstrahl { grid-template-columns: 1.6rem 1fr; }
+  .text .zeitstrahl > li::before, .text .zeitstrahl > li::after { grid-column: 1; }
+  .text .zeitstrahl > li::after { grid-row: 1 / span 2; }
   .zeitstrahl-datum { grid-column: 2; text-align: left; }
   .zeitstrahl-text { grid-column: 2; grid-row: 2; }
 }

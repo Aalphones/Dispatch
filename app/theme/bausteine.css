@@ -32,7 +32,7 @@
 .galerie[data-variante="karussell"] .spur { display: flex; gap: .6rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; scrollbar-width: thin; padding-bottom: .4rem; }
 .galerie[data-variante="karussell"] .foto { flex: 0 0 88%; scroll-snap-align: start; aspect-ratio: 3 / 2; }
 .galerie[data-variante="karussell"][data-anzahl="1"] .foto { flex-basis: 100%; }
-.galerie[data-variante="karussell"] .foto img { height: 100%; min-height: 0; }
+.galerie[data-variante="karussell"] .foto img { height: 100%; min-height: 0; object-fit: contain; }
 .karussell-buehne { position: relative; border-radius: 6px; overflow: hidden; background: var(--paper-2); }
 .galerie[data-variante="karussell"].bereit .spur { gap: 0; padding: 0; scrollbar-width: none; scroll-snap-type: x mandatory; }
 .galerie[data-variante="karussell"].bereit .spur::-webkit-scrollbar { display: none; }

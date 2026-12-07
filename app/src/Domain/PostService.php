@@ -321,7 +321,39 @@ final class PostService
         $snapshot = $this->snapshot($id);
         $mediaByUid = $this->media->findManyByUid(FormCheck::mediaUids($snapshot));
 
-        return $this->formCheck->check($snapshot, $mediaByUid, $this->posts->liveTitles($id), (array) $this->config['form_rules']);
+        $result = $this->formCheck->check($snapshot, $mediaByUid, $this->posts->liveTitles($id), (array) $this->config['form_rules']);
+        $post = $this->posts->find($id);
+        if ($post === null || $post['published_revision'] === null) {
+            return $result;
+        }
+
+        $published = $this->posts->revision($id, (int) $post['published_revision']);
+        return $this->categoryChangeResult($result, $snapshot, $published);
+    }
+
+    /** @param array<string, mixed> $snapshot @param array<string, mixed>|null $published */
+    private function categoryChangeResult(FormCheckResult $result, array $snapshot, ?array $published): FormCheckResult
+    {
+        if ($published === null || !isset($published['categories'], $snapshot['categories']) || $published['categories'] === $snapshot['categories']) {
+            return $result;
+        }
+
+        unset($published['revision'], $published['categories'], $snapshot['revision'], $snapshot['categories']);
+        if ($published !== $snapshot) {
+            return $result;
+        }
+
+        $errors = [];
+        $warnings = $result->warnings;
+        foreach ($result->errors as $error) {
+            if ($error['field'] === 'categories') {
+                $errors[] = $error;
+            } else {
+                $warnings[] = $error;
+            }
+        }
+
+        return new FormCheckResult($errors, $warnings, $result->metrics);
     }
 
     /** @return array<string, mixed> der Artikel nach dem Übergang */

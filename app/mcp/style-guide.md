@@ -9,7 +9,8 @@
 - `<h1>` wird zu `<h2>`: Der Titel des Artikels steht im Feld `title`, nicht im Text. Gliedere mit `<h2>`, darunter `<h3>`.
 - `<style>` und `style="…"` sind erlaubt, aber gefiltert (siehe „Gestaltung mit CSS“).
 - Entfernt samt Inhalt: `script`, `iframe`, `object`, `embed`, `form`, `input`, `button`, `svg`, `math`, `img`, `picture`, `video`, `audio`, `canvas` und weitere. Bilder, Videos und Audio kommen nur über die Medien-Syntax unten.
-- Attribute: nur `href` und `title` an `a` (Schemata `http`, `https`, `mailto`), `title` an `abbr`, `colspan`, `rowspan` (1 bis 50) und `scope` an Tabellenzellen, `start` an `ol`, `datetime` an `time`, `open` an `details` sowie die Attribute der Medien- und Beleg-Syntax. `style` wird zu einer erzeugten Klasse (siehe „Gestaltung mit CSS“); `id`, `onclick` und alle anderen fallen weg.
+- Attribute: nur `href` und `title` an `a` (Schemata `http`, `https`, `mailto`), `title` an `abbr` und `pre`, `colspan`, `rowspan` (1 bis 50) und `scope` an Tabellenzellen, `start` an `ol`, `datetime` an `time`, `open` an `details` sowie die Attribute der Medien- und Beleg-Syntax. `style` wird zu einer erzeugten Klasse (siehe „Gestaltung mit CSS“); `id`, `onclick` und alle anderen fallen weg.
+- Codeblöcke können mit `<pre title="Dateiname"><code>…</code></pre>` einen Titel erhalten; ohne Titel bleibt die Kopfleiste unbeschriftet.
 
 ## Klassen für Gestaltungsmittel
 

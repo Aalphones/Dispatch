@@ -282,23 +282,60 @@ function loadComponents() {
 	});
 }
 
+// From Uiverse.io by ilkhoeri - https://uiverse.io/ilkhoeri/smooth-quail-87
+// MIT License, Copyright (c) ilkhoeri (ilkhoeri)
 function setUpCodeBlocks() {
-	if (!navigator.clipboard || !window.isSecureContext) return;
 	document.querySelectorAll('.text pre').forEach((block) => {
 		const wrapper = document.createElement('div');
 		wrapper.className = 'codeblock';
-		const button = create('button', 'codeblock-kopieren', 'Kopieren');
+		const terminal = create('div', 'codeblock-terminal', '');
+		const header = create('div', 'codeblock-kopf', '');
+		const title = create('span', 'codeblock-titel', block.getAttribute('title') || '');
+		const button = create('button', 'codeblock-kopieren', '');
 		button.type = 'button';
+		button.setAttribute('aria-label', 'Code kopieren');
+		button.title = 'Code kopieren';
+		const copyIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+		copyIcon.setAttribute('viewBox', '0 0 24 24');
+		copyIcon.setAttribute('aria-hidden', 'true');
+		const copyPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+		copyPath.setAttribute('d', 'M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2 2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2z');
+		copyIcon.append(copyPath);
+		button.append(copyIcon);
+		const checkIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+		checkIcon.setAttribute('viewBox', '0 0 24 24');
+		checkIcon.setAttribute('aria-hidden', 'true');
+		checkIcon.classList.add('codeblock-haken');
+		const checkPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+		checkPath.setAttribute('d', 'M5 12l4 4L19 6');
+		checkIcon.append(checkPath);
+		button.append(checkIcon);
+		const status = create('span', 'codeblock-status', '');
+		status.setAttribute('role', 'status');
+		let resetTimer;
 		button.addEventListener('click', async () => {
+			clearTimeout(resetTimer);
+			button.classList.remove('kopiert');
+			status.classList.remove('fehler');
 			try {
 				await navigator.clipboard.writeText(block.textContent);
-				button.textContent = 'Kopiert';
+				status.textContent = 'Kopiert';
+				button.classList.add('kopiert');
 			} catch {
-				button.textContent = 'Kopieren fehlgeschlagen';
+				status.textContent = 'Kopieren fehlgeschlagen';
+				status.classList.add('fehler');
 			}
+			resetTimer = setTimeout(() => {
+				button.classList.remove('kopiert');
+				status.textContent = '';
+				status.classList.remove('fehler');
+			}, 2500);
 		});
 		block.before(wrapper);
-		wrapper.append(button, block);
+		wrapper.append(terminal);
+		header.append(title, status);
+		if (navigator.clipboard && window.isSecureContext) header.append(button);
+		terminal.append(header, block);
 	});
 }
 

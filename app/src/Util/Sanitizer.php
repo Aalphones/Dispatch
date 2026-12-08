@@ -407,7 +407,7 @@ final class Sanitizer
             'li data-node' => $this->matching(self::NODE_PATTERN, $value),
             'li data-from' => $this->matching(self::NODE_LIST_PATTERN, $value),
             'a href' => $this->safeHref($value),
-            'a title', 'abbr title' => $value,
+            'a title', 'abbr title', 'pre title' => $value,
             'blockquote cite' => $this->webAddress($value),
             'a data-cite' => $this->matching(self::CITE_PATTERN, $value),
             'figure data-media' => $this->matching(

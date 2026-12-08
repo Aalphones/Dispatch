@@ -643,27 +643,23 @@ label.feld input:focus { border-color: var(--accent-ink); box-shadow: 0 0 0 3px 
   .konto .text { display: none; }
   .dlg-fuss .knopf { flex: 1; padding: .7rem; }
 }
-.text pre {
-	background: #000;
-	color: #f1f5e9;
-	padding: 1.25rem;
-	overflow-x: auto;
-	white-space: pre;
-}
-.codeblock {
-	background: #000;
-	border-radius: .5rem;
-	overflow: hidden;
-}
-.codeblock pre { margin: 0; }
-.codeblock-kopieren {
-	display: block;
-	margin: .75rem .75rem 0 auto;
-	padding: .4rem .8rem;
-	color: #f1f5e9;
-	background: #333;
-	border: 1px solid #aaa;
-	border-radius: .25rem;
-	cursor: pointer;
-}
-.codeblock-kopieren:focus-visible { outline: 2px solid #43d6c5; outline-offset: 2px; }
+/* From Uiverse.io by ilkhoeri - https://uiverse.io/ilkhoeri/smooth-quail-87
+   MIT License, Copyright (c) ilkhoeri (ilkhoeri) */
+.text pre { background: #000; color: #fff; padding: 1rem; overflow-x: auto; white-space: pre; }
+.text .codeblock { margin-block: 1.5rem; }
+.codeblock-terminal { min-width: 0; border-radius: 8px; overflow: hidden; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; }
+.codeblock-kopf { display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; align-items: center; min-height: 30px; padding: 0 8px; background: #202425; }
+.codeblock-titel { grid-column: 2; overflow: hidden; color: #bbb; font-size: 13px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.codeblock-kopieren { grid-column: 3; grid-row: 1; justify-self: end; display: grid; place-items: center; width: 30px; height: 30px; padding: 6px; border: 0; border-radius: 6px; background: transparent; color: #bbb; cursor: pointer; transition: background-color 160ms ease, color 160ms ease, transform 160ms ease; }
+.codeblock-kopieren:hover { color: #fff; background: #ffffff19; }
+.codeblock-kopieren:active { transform: scale(.9); }
+.codeblock-kopieren svg { grid-area: 1 / 1; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: opacity 180ms ease, transform 180ms ease; }
+.codeblock-kopieren .codeblock-haken { opacity: 0; transform: scale(.7); }
+.codeblock-kopieren.kopiert svg:first-child { opacity: 0; transform: scale(.7); }
+.codeblock-kopieren.kopiert .codeblock-haken { opacity: 1; transform: scale(1); color: #7de0ba; }
+.codeblock-kopieren:focus-visible { outline: 2px solid #43d6c5; outline-offset: -2px; }
+.codeblock-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.codeblock-status.fehler { position: static; grid-column: 2; grid-row: 1; width: auto; height: auto; clip-path: none; color: #fff; font-size: 12px; white-space: normal; }
+.codeblock-kopf:has(.codeblock-status.fehler) .codeblock-titel { visibility: hidden; }
+.text .codeblock pre { margin: 0; border-radius: 0; background: rgb(0 0 0 / 50%); font: 16px/19px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; }
+@media (prefers-reduced-motion: reduce) { .codeblock-kopieren, .codeblock-kopieren svg { transition: none; } }

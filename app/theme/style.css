@@ -643,3 +643,27 @@ label.feld input:focus { border-color: var(--accent-ink); box-shadow: 0 0 0 3px 
   .konto .text { display: none; }
   .dlg-fuss .knopf { flex: 1; padding: .7rem; }
 }
+.text pre {
+	background: #000;
+	color: #f1f5e9;
+	padding: 1.25rem;
+	overflow-x: auto;
+	white-space: pre;
+}
+.codeblock {
+	background: #000;
+	border-radius: .5rem;
+	overflow: hidden;
+}
+.codeblock pre { margin: 0; }
+.codeblock-kopieren {
+	display: block;
+	margin: .75rem .75rem 0 auto;
+	padding: .4rem .8rem;
+	color: #f1f5e9;
+	background: #333;
+	border: 1px solid #aaa;
+	border-radius: .25rem;
+	cursor: pointer;
+}
+.codeblock-kopieren:focus-visible { outline: 2px solid #43d6c5; outline-offset: 2px; }

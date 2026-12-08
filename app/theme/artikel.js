@@ -282,6 +282,26 @@ function loadComponents() {
 	});
 }
 
+function setUpCodeBlocks() {
+	if (!navigator.clipboard || !window.isSecureContext) return;
+	document.querySelectorAll('.text pre').forEach((block) => {
+		const wrapper = document.createElement('div');
+		wrapper.className = 'codeblock';
+		const button = create('button', 'codeblock-kopieren', 'Kopieren');
+		button.type = 'button';
+		button.addEventListener('click', async () => {
+			try {
+				await navigator.clipboard.writeText(block.textContent);
+				button.textContent = 'Kopiert';
+			} catch {
+				button.textContent = 'Kopieren fehlgeschlagen';
+			}
+		});
+		block.before(wrapper);
+		wrapper.append(button, block);
+	});
+}
+
 trackSections();
 hideSideColumnAtFullImages();
 placeMarginNotes();
@@ -289,3 +309,4 @@ setUpFocusMode();
 setUpLightbox();
 setUpEmbeds();
 loadComponents();
+setUpCodeBlocks();
